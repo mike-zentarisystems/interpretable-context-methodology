@@ -151,6 +151,14 @@ It is worth distinguishing ICM from Anthropic's Model Context Protocol (MCP). MC
 
 ---
 
+## Learn ICM
+
+New here? These pages were added in this fork.
+
+- [ELI10.md](ELI10.md): what this repo is, in plain English
+- [docs/README.md](docs/README.md): three hands-on lessons, a cheat sheet and a structure checker
+- [docs/icm-interactive.html](docs/icm-interactive.html): an interactive page. Download it and open it in a browser
+
 ## Getting Started
 
 1. Clone this repo
