@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn ICM hands-on</title>
+<meta name="claude:search" content="Interactive lesson on ICM, Interpretable Context Methodology: running an AI job with numbered folders and text files. Tap a kitchen picture, compare what each stage loads, explore a sample workspace, edit a file and watch the change reach the report, check a stage contract, and take a six-question quiz. Bold blue tile look.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f1420);--ink:light-dark(#141a29,#eef1f8);--soft:light-dark(#525b70,#aab4ca);
+--line:light-dark(#d5d9e2,#303a50);--panel:light-dark(#f4f4f1,#1a2132);--tile:light-dark(#1b4fb0,#143a86);
+--bar:light-dark(#1b4fb0,#6f9df2);--link:light-dark(#1b4fb0,#8fb4ff);--butter:light-dark(#ffd35c,#ffd35c);
+--tomato:light-dark(#c9301a,#ff8a73);--ok:light-dark(#1c6b3c,#7ad19c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
+font:17px/1.55 ui-rounded,"SF Pro Rounded","Nunito","Avenir Next","Segoe UI",system-ui,sans-serif}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}
+.in{max-width:1140px;margin:auto}
+.blue{background:var(--tile);color:#fff}
+.yellow{background:var(--butter);color:#1c1a10}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 16px;letter-spacing:-.01em}
+h2{font-size:clamp(27px,4vw,38px);line-height:1.1;margin:0 0 10px}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+p{margin:0 0 14px;max-width:66ch}
+.lead{font-size:19px}
+.goal{color:var(--soft)}.blue .goal{color:#dbe6ff}.yellow .goal{color:#4a431f}
+a{color:var(--link)}.blue a{color:#fff}
+code,pre,textarea{font-family:ui-monospace,Menlo,Consolas,monospace}
+code{font-size:.92em;overflow-wrap:anywhere}
+pre{margin:0;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+nav{display:flex;gap:4px;padding:6px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav a{flex:none;padding:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{text-decoration:underline}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,52px);align-items:center}
+.top{align-items:start}
+button,select{font:inherit;font-weight:650;min-height:44px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;padding:8px 16px;cursor:pointer}
+select{background:var(--bg);color:var(--ink);border-color:var(--line);font-size:16px;max-width:100%}
+button.go{background:var(--tomato);border-color:var(--tomato);color:light-dark(#fff,#1d0b07)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+.blue :focus-visible{outline-color:var(--butter)}
+textarea{width:100%;font-size:16px;line-height:1.5;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.seg button{border-radius:0;margin-left:-2px}.seg{display:inline-flex}
+.seg button:first-child{border-radius:10px 0 0 10px;margin:0}.seg button:last-child{border-radius:0 10px 10px 0}
+.blue .seg [aria-pressed=true]{background:#fff;color:#143a86;border-color:#fff}
+.scene{display:block;width:100%;max-width:640px;margin:auto}
+.scene g[role=button]{cursor:pointer}
+.scene text{font-weight:700;font-size:13.5px;text-anchor:middle}
+.scene .hit{fill:transparent;stroke:transparent;stroke-width:3;rx:10}
+.scene [aria-pressed=true] .hit{stroke:var(--butter)}
+.cap{min-height:108px;margin-top:14px;border-top:2px solid #ffffff66;padding-top:12px}
+.cap b{font-size:19px}
+.big{font-size:clamp(40px,7vw,68px);font-weight:800;line-height:1;margin:0}
+.bars{display:grid;gap:14px;margin:18px 0 26px}
+.bar b{display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.track{height:18px;background:var(--panel);border-radius:4px;margin-top:4px}
+.track i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:3px}
+.files{list-style:none;margin:0;padding:0}
+.files li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.files small{color:var(--soft);font-size:14px}
+.tree{display:grid;gap:2px}
+.tree button{border:0;border-radius:8px;text-align:left;font-weight:600;padding:8px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;overflow-wrap:anywhere}
+.tree button:hover{background:var(--panel)}
+.tree [aria-pressed=true]{background:var(--tile);color:#fff}
+.sheet{background:var(--panel);border-radius:12px;padding:18px}
+.sheet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 14px}
+dt{color:var(--soft)}dd{margin:0;font-weight:600}
+.line3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.stn{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.stn.tray{border-color:var(--butter);border-width:4px}
+.report p{margin:0 0 6px}.report mark{background:var(--butter);color:#1c1a10;padding:0 3px;border-radius:3px}
+.msg{min-height:26px;font-weight:600;margin:12px 0 0}
+.yellow textarea,.yellow .sheet{color:var(--ink)}
+.yellow .sheet{background:var(--bg)}
+.yellow textarea{border-color:#1c1a10}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+.checks li:first-child{border:0}
+.checks b{color:var(--ok)}.checks .no b{color:var(--tomato)}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:20px 0}
+legend{font-weight:700;font-size:18px;float:left;width:100%;margin-bottom:8px}
+legend+*{clear:both}
+fieldset label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--bar);margin:0}
+.why{margin:8px 0 0;font-weight:600}.good{color:var(--ok)}.bad{color:var(--tomato)}
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid #ffffff55;vertical-align:top}
+.fit label{display:flex;gap:12px;align-items:center;min-height:48px;border-top:1px solid var(--line);cursor:pointer}
+footer{color:var(--soft);font-size:15px}
+@media(max-width:860px){.two,.line3,.quiz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-top:1px solid #ffffff55}.stack td{display:block;border:0;padding:1px 0}.stack td:first-child{font-weight:700}}
+</style>
+</head>
+<body>
+
+<header class="band blue"><div class="in two">
+<div>
+<h1>One cook, numbered counters, a tray in between</h1>
+<p class="lead">ICM runs a big AI job as a line of small steps. Each step is a numbered folder. One AI reads that folder's card, does one job and leaves a file. You check the file before the next step starts.</p>
+<p>Tap anything in the kitchen. Then switch to the folder names to see the same picture as files.</p>
+<div class="seg" role="group" aria-label="Names shown in the picture"><button id="kit" aria-pressed="true">Kitchen names</button><button id="fol" aria-pressed="false">Folder names</button></div>
+</div>
+<div>
+<svg class="scene" id="scene" viewBox="0 0 420 318" role="group" aria-label="A kitchen with one cook, two numbered counters, a tray between them and a rules sign">
+<defs><pattern id="tiles" width="35" height="35" patternUnits="userSpaceOnUse"><rect width="35" height="35" fill="#fff"/><path d="M0 0H35M0 0V35" stroke="#c9d6ee" stroke-width="2"/></pattern></defs>
+<rect width="420" height="222" rx="14" fill="url(#tiles)"/>
+<rect y="222" width="420" height="96" fill="#0c2558"/>
+<ellipse cx="210" cy="310" rx="205" ry="7" fill="#081a40"/>
+<g data-k="cook" role="button" tabindex="0"><rect class="hit" x="8" y="52" width="104" height="150"/>
+<path d="M26 206v-36q0-22 34-22t34 22v36z" fill="#fff" stroke="#143a86" stroke-width="2"/><path d="M60 150v56" stroke="#143a86" stroke-width="2"/>
+<circle cx="60" cy="128" r="19" fill="#d99a6c"/><path d="M60 109a19 19 0 0 1 0 38z" fill="#c4834f"/>
+<path d="M42 116V98q-12-4-8-16 4-10 15-7 11-10 22 0 11-3 15 7 4 12-8 16v18z" fill="#fff" stroke="#143a86" stroke-width="2"/>
+<circle cx="53" cy="128" r="2" fill="#141a29"/><circle cx="66" cy="128" r="2" fill="#141a29"/><path d="M53 136q7 5 13 0" fill="none" stroke="#141a29" stroke-width="2"/>
+<text x="60" y="48" fill="#143a86"></text></g>
+<g data-k="rules" role="button" tabindex="0"><rect class="hit" x="138" y="6" width="146" height="78"/>
+<path d="M160 0v18M262 0v18" stroke="#525b70" stroke-width="3"/><rect x="146" y="16" width="130" height="58" rx="6" fill="#c9301a"/><rect x="146" y="66" width="130" height="8" fill="#96210f"/>
+<text x="211" y="49" fill="#fff"></text></g>
+<g data-k="card1" role="button" tabindex="0"><rect class="hit" x="108" y="124" width="66" height="82"/>
+<path d="M120 204l6-56h40l-4 56z" fill="#fff" stroke="#141a29" stroke-width="2"/><path d="M130 162h28M129 172h28M128 182h20" stroke="#1b4fb0" stroke-width="3"/>
+<text x="146" y="140" fill="#143a86"></text></g>
+<g data-k="you" role="button" tabindex="0"><rect class="hit" x="164" y="90" width="112" height="66"/>
+<path d="M246 108l-22 32" stroke="#525b70" stroke-width="5" stroke-linecap="round"/><ellipse cx="220" cy="146" rx="9" ry="7" fill="#525b70"/><path d="M262 88l-20 28 12 8 22-24z" fill="#8a5a3a"/>
+<text x="203" y="110" fill="#143a86"></text></g>
+<g data-k="tray" role="button" tabindex="0"><rect class="hit" x="176" y="159" width="92" height="50"/>
+<ellipse cx="222" cy="201" rx="42" ry="6" fill="#7d879b"/><path d="M180 192h84l-6 10h-72z" fill="#ffd35c"/><path d="M180 192h84l-1 3h-82z" fill="#ffe9a8"/><circle cx="204" cy="187" r="7" fill="#c9301a"/><circle cx="221" cy="186" r="8" fill="#e07a1f"/><circle cx="239" cy="187" r="7" fill="#c9301a"/>
+<text x="222" y="175" fill="#143a86"></text></g>
+<g data-k="card2" role="button" tabindex="0"><rect class="hit" x="284" y="122" width="62" height="84"/>
+<path d="M292 204l6-56h40l-4 56z" fill="#fff" stroke="#141a29" stroke-width="2"/><path d="M302 162h28M301 172h28M300 182h20" stroke="#1b4fb0" stroke-width="3"/>
+<text x="318" y="140" fill="#143a86"></text></g>
+<path d="M356 204h52v-34h-52z" fill="#8f9bb0"/><path d="M392 204h16v-34h-16z" fill="#6d788e"/><path d="M350 170h64v-7h-64z" fill="#c3cad8"/><path d="M370 154q6-8 0-16M388 154q6-8 0-16" stroke="#8f9bb0" stroke-width="3" fill="none"/>
+<rect y="204" width="420" height="20" fill="#d7dce6"/><rect y="204" width="420" height="5" fill="#fff"/><rect y="224" width="420" height="8" fill="#081a40" opacity=".5"/>
+<g data-k="stage1" role="button" tabindex="0"><rect x="14" y="236" width="184" height="66" rx="8" fill="#1b4fb0"/><rect class="hit" x="14" y="236" width="184" height="66"/><text x="106" y="277" fill="#fff" style="font-size:20px"></text></g>
+<g data-k="stage2" role="button" tabindex="0"><rect x="222" y="236" width="184" height="66" rx="8" fill="#1b4fb0"/><rect class="hit" x="222" y="236" width="184" height="66"/><text x="314" y="277" fill="#fff" style="font-size:20px"></text></g>
+</svg>
+<div class="cap" id="cap" aria-live="polite"></div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Lesson steps"><a href="#why">Why</a><a href="#how">How</a><a href="#demo">Demonstration</a><a href="#practice">Practice</a><a href="#verify">Verification</a><a href="#cheat">Cheat sheet</a><a href="#next">What's next</a></nav>
+
+<main>
+<section class="band" id="why"><div class="in">
+<h2>Why: the AI reads only what this step needs</h2>
+<p class="goal">You'll be able to say how much of a workspace one stage loads.</p>
+<div class="two top">
+<div>
+<p>Put everything in one prompt and the AI has to find the useful part itself. ICM gives each stage a short loading list instead. Pick a stage to see its real list from this repo.</p>
+<div class="row"><label for="ws">Workspace</label><select id="ws"></select></div>
+<div class="row"><label for="st">Stage</label><select id="st"></select></div>
+<p class="big" id="pct"></p><p id="pcttext"></p>
+<div class="bars" id="bars"></div>
+</div>
+<div><h3>What this stage loads</h3><ul class="files" id="files"></ul></div>
+</div>
+<p class="goal">Sizes are from commit 02ba5d8 (December 24, 2026). Tokens are file size divided by 4, a rough rule for English. Files marked "part" are counted whole, so the real load should be smaller. Files made during a run are not counted.</p>
+</div></section>
+
+<section class="band" id="how" style="background:var(--panel)"><div class="in">
+<h2>How: five layers of files</h2>
+<p class="goal">You'll be able to look at any file and say what it does and when to edit it.</p>
+<div class="two top"><div class="tree" id="tree" role="group" aria-label="Files in the sample workspace"></div><div class="sheet" style="background:var(--bg)" id="file" aria-live="polite"></div></div>
+<p class="goal" style="margin-top:18px">This is the small sample workspace you build in Lesson 2.</p>
+</div></section>
+
+<section class="band" id="demo"><div class="in">
+<h2>Demonstration: fix the tray and the soup changes</h2>
+<p class="goal">You'll see an edit in one stage reach the next.</p>
+<p>Stage 01 has already run. The printer part really cost $48, not $84. Fix it in <code>facts.md</code>, then run stage 02.</p>
+<div class="line3">
+<div class="stn"><h3>Stage 01: facts</h3><p>Reads <code>notes.md</code></p><pre id="notes"></pre><div class="row"><button id="run1">Run stage 01 again</button></div></div>
+<div class="stn tray"><h3><label for="facts">You: check the tray</label></h3><p><code>01-facts/output/facts.md</code></p><textarea id="facts" rows="13" spellcheck="false"></textarea><div class="row"><button class="go" id="run2">Run stage 02</button></div><p class="msg" id="msg" aria-live="polite"></p></div>
+<div class="stn"><h3>Stage 02: report</h3><p>Reads <code>facts.md</code> and <code>style.md</code></p><div class="report" id="report"></div></div>
+</div>
+<p class="goal">This is a simulation. Fixed rules stand in for the AI, so it shows how files move and not how a model writes.</p>
+</div></section>
+
+<section class="band yellow" id="practice"><div class="in">
+<h2>Practice: repair a stage contract</h2>
+<p class="goal">You pass when every check says Pass.</p>
+<div class="two top">
+<div><p><label for="con">This contract has five faults. Fix them here, or paste one of your own.</label></p>
+<textarea id="con" rows="22" spellcheck="false"></textarea>
+<div class="row"><button id="broken">Start over</button><button id="fixed">Show a fixed one</button><button id="clear">Clear</button></div></div>
+<div class="sheet"><h3 id="score"></h3><ul class="checks" id="checks"></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="verify"><div class="in">
+<h2>Verification: six questions</h2>
+<p class="goal">You pass with 5 of 6. Each answer explains itself.</p>
+<form id="quiz"><div class="quiz" id="qs"></div>
+<div class="row"><button class="go" id="mark">Check my answers</button><button type="button" id="again">Try again</button><b id="res" aria-live="polite"></b></div></form>
+</div></section>
+
+<section class="band blue" id="cheat"><div class="in">
+<h2>Cheat sheet</h2>
+<div class="two top">
+<table class="stack"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Wrong this time only</td><td>Edit the file in <code>output/</code>, then run the next stage</td></tr>
+<tr><td>Wrong every time</td><td>Edit the reference file or the contract</td></tr>
+<tr><td>A rule is ignored</td><td>Add its file and section to the Inputs table</td></tr>
+<tr><td>Words in <code>{{BRACES}}</code> show up</td><td>Run <code>setup</code> again</td></tr>
+<tr><td>The answer drifts off topic</td><td>List sections in the Inputs table, not whole files</td></tr>
+</tbody></table>
+<div><h3>A blank stage contract</h3><pre id="blank" style="background:#ffffff1c;border-radius:10px;padding:14px"></pre><div class="row"><button id="copy">Copy contract</button><span id="copied" aria-live="polite"></span></div></div>
+</div>
+</div></section>
+
+<section class="band" id="next"><div class="in">
+<h2>What's next: is your job a good fit?</h2>
+<p class="goal">Tick what is true of a job you have in mind.</p>
+<div class="two top"><div class="fit" id="fit"></div>
+<div class="sheet"><h3 id="verdict" aria-live="polite"></h3><p id="vtext"></p>
+<p><b>Then keep going:</b></p>
+<ul><li><a href="https://github.com/mike-zentarisystems/interpretable-context-methodology/blob/main/docs/lesson-1-read-a-workspace.md">Lesson 1: Read a workspace</a></li>
+<li><a href="https://github.com/mike-zentarisystems/interpretable-context-methodology/blob/main/docs/lesson-2-build-a-workspace.md">Lesson 2: Build a workspace</a></li>
+<li><a href="https://github.com/mike-zentarisystems/interpretable-context-methodology/blob/main/docs/lesson-3-run-a-full-pipeline.md">Lesson 3: Run a full pipeline</a></li></ul></div></div>
+</div></section>
+</main>
+<footer class="band"><div class="in"><p>ICM, Interpretable Context Methodology, was created by Jake Van Clief (<a href="https://arxiv.org/abs/2603.16021">paper, with David McDermott</a>). The method and workspaces are MIT licensed. This page is an independent explainer. The kitchen comparison and the sample workspace were added for it.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const tok=b=>(Math.round(b/40)*10).toLocaleString('en-US');
+
+/* Kitchen picture */
+const K={
+cook:['Cook','AI helper','One AI does every step. It is not a team. It changes roles by reading a different card at each counter.'],
+rules:['House rules','references/','Rules that hold for every run: your style, colors and checklists. ICM calls this Layer 3. Edit it to change all future work.'],
+card1:['Card','CONTEXT.md','The stage contract. It says what to read, what to do and what to save. This is where you control the step.'],
+tray:['Tray','output/','The file stage 01 saved. Stage 02 starts from it. ICM calls this Layer 4, and it changes on every run.'],
+you:['You taste','You edit','The pause between stages. Open the file, change anything, save. The next stage reads your version.'],
+card2:['Card','CONTEXT.md','A different contract for a different job. It lists the tray from counter 01 as an input.'],
+stage1:['Counter 01','01-facts/','A stage: one folder, one job. The number sets the order.'],
+stage2:['Counter 02','02-report/','The next stage. It never has to know how stage 01 works, only which file to pick up.']};
+let names=0,pick='tray';
+const gs=[...document.querySelectorAll('#scene g[data-k]')];
+const scene=()=>{for(const g of gs){const k=K[g.dataset.k];g.querySelector('text').textContent=k[names];g.setAttribute('aria-label',k[names]);g.setAttribute('aria-pressed',g.dataset.k===pick)}
+$('kit').setAttribute('aria-pressed',!names);$('fol').setAttribute('aria-pressed',!!names);
+const k=K[pick];$('cap').innerHTML=`<b>${k[0]} = ${k[1]}</b><p>${k[2]}</p>`};
+for(const g of gs){const f=()=>{pick=g.dataset.k;scene()};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})}
+$('kit').onclick=()=>{names=0;scene()};$('fol').onclick=()=>{names=1;scene()};scene();
+
+/* What each stage loads. Row: [file, layer, bytes, 1 if only part is needed] */
+const D=[
+{"n":"course-deck-production","all":95853,
+ "s":[
+{"n":"01-extraction","f":[["CLAUDE.md",0,4477,0],["CONTEXT.md",1,1414,0],["stages/01-extraction/CONTEXT.md",2,2374,0],["uploaded files or pasted text",4,0,0],["shared/producer-identity.md",3,275,0],["shared/course-meta.md",3,853,0],["references/extraction-rules.md",3,1820,0]]},
+{"n":"02-curriculum","f":[["CLAUDE.md",0,4477,0],["CONTEXT.md",1,1414,0],["stages/02-curriculum/CONTEXT.md",2,2754,0],["01-extraction/output/[course-slug]-extraction.md",4,0,0],["01-extraction/output/[course-slug]-meta.md",4,0,0],["shared/producer-identity.md",3,275,0],["shared/course-meta.md",3,853,0],["references/curriculum-format.md",3,1447,0]]},
+{"n":"03-outline","f":[["CLAUDE.md",0,4477,0],["CONTEXT.md",1,1414,0],["stages/03-outline/CONTEXT.md",2,3053,0],["02-curriculum/output/[course-slug]-curriculum.md",4,0,0],["02-curriculum/output/[course-slug]-meta.md",4,0,0],["shared/producer-identity.md",3,275,0],["shared/course-meta.md",3,853,0],["design-system/CONTEXT.md",3,723,1],["skills/pptx/SKILL.md",3,25551,1],["skills/frontend-design/SKILL.md",3,4440,0],["references/slide-patterns.md",3,3089,0]]},
+{"n":"04-generation","f":[["CLAUDE.md",0,4477,0],["CONTEXT.md",1,1414,0],["stages/04-generation/CONTEXT.md",2,2540,0],["03-outline/output/[session-slug]-outline.md",4,0,0],["design-system/CONTEXT.md",3,723,1],["skills/pptx/SKILL.md",3,25551,1],["skills/pptx/html2pptx.md",3,19859,0],["skills/frontend-design/SKILL.md",3,4440,0],["references/build-conventions.md",3,2384,0]]},
+{"n":"05-qa-delivery","f":[["CLAUDE.md",0,4477,0],["CONTEXT.md",1,1414,0],["stages/05-qa-delivery/CONTEXT.md",2,1761,0],["04-generation/output/[session-slug]/",4,0,0],["design-system/CONTEXT.md",3,723,1],["skills/pptx/SKILL.md",3,25551,1],["skills/frontend-design/SKILL.md",3,4440,0],["references/qa-checklist.md",3,1796,0]]}]},
+{"n":"script-to-animation","all":165577,
+ "s":[
+{"n":"01-script","f":[["CLAUDE.md",0,3526,0],["CONTEXT.md",1,1261,0],["stages/01-script/CONTEXT.md",2,3273,0],["conversation",4,0,0],["brand-vault/voice-rules.md",3,2976,1],["brand-vault/identity.md",3,835,1],["references/hook-system.md",3,2935,0],["references/script-templates.md",3,3598,0],["references/content-pillars.md",3,1485,1],["references/value-framework.md",3,1368,0],["shared/platform-specs.md",3,2241,1]]},
+{"n":"02-spec","f":[["CLAUDE.md",0,3526,0],["CONTEXT.md",1,1261,0],["stages/02-spec/CONTEXT.md",2,2432,0],["01-script/output/",4,0,0],["references/spec-format.md",3,5033,0],["references/design-system.md",3,6671,1],["references/animation-guide.md",3,5527,0],["skills/frontend-design/SKILL.md",3,4440,0]]},
+{"n":"03-build","f":[["CLAUDE.md",0,3526,0],["CONTEXT.md",1,1261,0],["stages/03-build/CONTEXT.md",2,2641,0],["02-spec/output/",4,0,0],["references/build-conventions.md",3,5118,0],["skills/remotion-best-practices/SKILL.md",3,3578,1],["skills/frontend-design/SKILL.md",3,4440,0],["02-spec/references/component-registry.md",3,4205,0],["02-spec/references/design-system.md",3,6671,1],["references/remotion-setup.md",3,2198,0]]}]},
+{"n":"voice-driven-animation","all":78993,
+ "s":[
+{"n":"01-research","f":[["CLAUDE.md",0,4158,0],["CONTEXT.md",1,1659,0],["stages/01-research/CONTEXT.md",2,2623,0],["conversation",4,0,0],["brand-vault/identity.md",3,814,1],["references/source-types.md",3,1740,0],["references/citation-format.md",3,1741,0]]},
+{"n":"02-script","f":[["CLAUDE.md",0,4158,0],["CONTEXT.md",1,1659,0],["stages/02-script/CONTEXT.md",2,3032,0],["01-research/output/[topic-slug]-brief.md",4,0,0],["brand-vault/voice-rules.md",3,2671,1],["brand-vault/identity.md",3,814,1],["references/script-template.md",3,2213,0],["references/beat-markers.md",3,1923,0],["skills/elevenlabs-narration/rules/paste-block.md",3,1791,0],["skills/elevenlabs-narration/rules/tone-tags.md",3,1811,1],["shared/platform-specs.md",3,952,1]]},
+{"n":"03-voice","f":[["CLAUDE.md",0,4158,0],["CONTEXT.md",1,1659,0],["stages/03-voice/CONTEXT.md",2,3233,0],["02-script/output/[topic-slug]-script.md",4,0,0],["references/audio-pipeline.md",3,3274,0],["skills/elevenlabs-narration/SKILL.md",3,2407,0],["skills/whisper-beat-finder/SKILL.md",3,2984,0],["shared/env-template.md",3,1561,0]]},
+{"n":"04-animate","f":[["CLAUDE.md",0,4158,0],["CONTEXT.md",1,1659,0],["stages/04-animate/CONTEXT.md",2,3872,0],["03-voice/output/beat-timings.md",4,0,0],["03-voice/output/audio.mp3",4,0,0],["references/scene-template.md",3,2430,0],["skills/remotion-scene-anatomy/SKILL.md",3,3673,0],["skills/remotion-scene-anatomy/rules/timing-ts.md",3,2150,0],["skills/remotion-scene-anatomy/rules/beat-local-time.md",3,1851,0],["skills/remotion-scene-anatomy/rules/gap-fill-sequence.md",3,2261,0],["skills/remotion-scene-anatomy/rules/end-card-pattern.md",3,2903,0],["script-to-animation/skills/remotion-best-practices/SKILL.md",3,3578,1]]},
+{"n":"05-render","f":[["CLAUDE.md",0,4158,0],["CONTEXT.md",1,1659,0],["stages/05-render/CONTEXT.md",2,2971,0],["Remotion project",4,0,0],["02-script/output/[topic-slug]-script.md",4,0,0],["references/render-checklist.md",3,2363,0],["shared/platform-specs.md",3,952,1]]}]},
+{"n":"workspace-builder","all":36016,
+ "s":[
+{"n":"01-discovery","f":[["CLAUDE.md",0,3405,0],["CONTEXT.md",1,1095,0],["stages/01-discovery/CONTEXT.md",2,3739,0],["conversation",4,0,0],["references/conventions-reference.md",3,3806,0],["references/examples/script-to-animation-summary.md",3,8345,0]]},
+{"n":"02-mapping","f":[["CLAUDE.md",0,3405,0],["CONTEXT.md",1,1095,0],["stages/02-mapping/CONTEXT.md",2,2164,0],["01-discovery/output/workflow-map.md",4,0,0],["_core/CONVENTIONS.md",3,16186,1]]},
+{"n":"03-scaffolding","f":[["CLAUDE.md",0,3405,0],["CONTEXT.md",1,1095,0],["stages/03-scaffolding/CONTEXT.md",2,4546,0],["02-mapping/output/stage-contracts.md",4,0,0],["01-discovery/output/workflow-map.md",4,0,0],["_core/templates/stage-context-template.md",3,2343,0],["_core/templates/workspace-claude-template.md",3,1501,0],["_core/templates/workspace-context-template.md",3,681,0],["_core/placeholder-syntax.md",3,3823,0]]},
+{"n":"04-questionnaire-design","f":[["CLAUDE.md",0,3405,0],["CONTEXT.md",1,1095,0],["stages/04-questionnaire-design/CONTEXT.md",2,3476,0],["01-discovery/output/workflow-map.md",4,0,0],["03-scaffolding/output/",4,0,0],["_core/templates/questionnaire-template.md",3,2291,0],["_core/placeholder-syntax.md",3,3823,0]]},
+{"n":"05-validation","f":[["CLAUDE.md",0,3405,0],["CONTEXT.md",1,1095,0],["stages/05-validation/CONTEXT.md",2,3973,0],["03-scaffolding/output/",4,0,0],["04-questionnaire-design/output/questionnaire.md",4,0,0],["_core/CONVENTIONS.md",3,16186,0],["_core/placeholder-syntax.md",3,3823,0]]}]}];
+const LN=['Layer 0, where am I','Layer 1, where do I go','Layer 2, what do I do','Layer 3, rules','Layer 4, today\'s work'];
+$('ws').innerHTML=D.map((w,i)=>`<option value="${i}">${esc(w.n)}</option>`).join('');$('ws').value=1;
+const loads=()=>{const w=D[$('ws').value],s=w.s[$('st').value],sum=s.f.reduce((a,f)=>a+f[2],0),p=Math.round(sum/w.all*100);
+$('pct').textContent=p+'%';$('pcttext').textContent=`That is ${s.n}'s loading list next to every Markdown file in the workspace${s.f.some(f=>f[0].startsWith('_core'))?'. The list also includes files from _core, outside the workspace':''}.`;
+$('bars').innerHTML=[['This stage',sum],['Whole workspace',w.all]].map(([n,b])=>`<div class="bar"><b><span>${n}</span><span>about ${tok(b)} tokens</span></b><div class="track"><i style="width:${Math.min(100,b/Math.max(w.all,sum)*100)}%"></i></div></div>`).join('');
+$('files').innerHTML=s.f.map(f=>`<li><code>${esc(f[0])}</code><span>${f[2]?tok(f[2]):'varies'}</span><small>${LN[f[1]]}${f[3]?', part of the file':''}</small></li>`).join('')};
+const stages=()=>{$('st').innerHTML=D[$('ws').value].s.map((s,i)=>`<option value="${i}">${esc(s.n)}</option>`).join('');loads()};
+$('ws').onchange=stages;$('st').onchange=loads;stages();
+
+/* Folder explorer */
+const T=[
+['CLAUDE.md',0,'Where am I?','The map or the keywords','# Weekly Report\n\nTurns messy weekly notes into a short report.\nRead CONTEXT.md to find the right stage.\n\nRun one stage at a time. Stop after each one\nso the human can edit the output.'],
+['CONTEXT.md',1,'Where do I go?','Which task goes to which stage','| Task | Go To |\n|------|-------|\n| Pull the facts out of the notes | stages/01-facts/CONTEXT.md |\n| Write the report | stages/02-report/CONTEXT.md |'],
+['_config/style.md',3,'What rules apply?','Every future report','# Report Style\n\n- Lead with the result, then the reason.\n- At most 120 words.\n- Plain words. No hype.'],
+['stages/01-facts/CONTEXT.md',2,'What do I do?','How stage 01 works','## Inputs\ninput/notes.md, full file\n\n## Process\n1. Read the notes\n2. List each fact, tagged Done, Problem or Open\n3. Keep every number and name as written\n4. Run the audit, then save\n\n## Outputs\noutput/facts.md'],
+['stages/01-facts/input/notes.md',4,'What am I working with?','This week only','mon - printer on 2nd floor dead again,\n  ordered part ($84)\nwed: finished moving the shared drive'],
+['stages/01-facts/output/facts.md',4,'What am I working with?','This run only. This is your main steering wheel','- Problem: The 2nd floor printer died again.\n- Done: The shared drive move is finished.'],
+['stages/02-report/CONTEXT.md',2,'What do I do?','How stage 02 works','## Inputs\n../01-facts/output/facts.md, full file\n../../_config/style.md, full file\n\n## Process\n1. Read the facts and the style rules\n2. Write three headings: Done, Problems, Open\n3. Run the audit, then save\n\n## Outputs\noutput/report.md'],
+['stages/02-report/output/report.md',4,'What did we make?','The finished piece, by hand','## Done\nThe shared drive move is finished.\n\n## Problems\nThe 2nd floor printer died again.']];
+let ti=3;
+const tree=()=>{$('tree').innerHTML=T.map((f,i)=>`<button data-i="${i}" aria-pressed="${i===ti}">${f[0]}</button>`).join('');const f=T[ti];
+$('file').innerHTML=`<h3>${f[0]}</h3><dl><dt>Layer</dt><dd>${f[1]}</dd><dt>Answers</dt><dd>${f[2]}</dd><dt>Edit to change</dt><dd>${f[3]}</dd></dl><pre>${esc(f[4])}</pre>`};
+$('tree').onclick=e=>{const b=e.target.closest('button');if(b){ti=+b.dataset.i;tree();$('tree').children[ti].focus({preventScroll:true})}};tree();
+
+/* Pipeline simulation */
+$('notes').textContent='mon - printer on 2nd floor dead again, ordered part ($84)\nwed: finished moving the shared drive, everyone can log in\nthurs. backup test FAILED twice, works after I freed up space\nfri - Dana asked about new laptops, no answer yet';
+const FACTS=['- Problem: The 2nd floor printer died again.','- Done: A printer part is on order for $84.','- Done: The shared drive move is finished and everyone can log in.','- Problem: The backup test failed twice, then worked after space was freed.','- Open: Dana is waiting for an answer about new laptops.'];
+const note=t=>$('msg').textContent=t;
+const run1=()=>{$('facts').value=FACTS.join('\n');$('report').innerHTML='<p class="goal">Waiting for you to check the tray.</p>'};
+$('run1').onclick=()=>{run1();note('Stage 01 rewrote facts.md. Any edits you had made there are gone, so edit after the last run of a stage.')};
+$('run2').onclick=()=>{const G={Done:[],Problem:[],Open:[]},bad=[];let ch=0;
+for(const l of $('facts').value.split('\n')){if(!l.trim())continue;const m=l.match(/^\s*-?\s*(done|problem|open)\s*:\s*(.+)$/i);
+if(!m){bad.push(l.trim());continue}
+const k=m[1][0].toUpperCase()+m[1].slice(1).toLowerCase(),n=!FACTS.includes(l.trim());ch+=n;G[k].push(n?`<mark>${esc(m[2])}</mark>`:esc(m[2]))}
+$('report').innerHTML=Object.entries(G).map(([k,v])=>`<h3>${k==='Problem'?'Problems':k}</h3>${v.map(x=>`<p>${x}</p>`).join('')||'<p>Nothing this week.</p>'}`).join('');
+const gone=FACTS.length-$('facts').value.split('\n').filter(l=>FACTS.includes(l.trim())).length;
+note(bad.length?`Stage 02 could not place this line: "${bad[0]}". Start it with Done:, Problem: or Open: and run stage 02 again.`:ch?'Your edit reached the report, marked in yellow. Nobody told stage 02 about it. It just read the file.':gone?'You removed a fact, so the report never mentions it.':'The report repeats $84, because the tray still says $84. Fix facts.md and run stage 02 again.')};
+run1();note('Waiting at the checkpoint.');
+
+/* Contract checker */
+const GOOD=`# Stage 02: Report
+
+Turn the approved facts into a short report.
+
+## Inputs
+
+| Source | File/Location | Section/Scope | Why |
+|--------|--------------|---------------|-----|
+| Previous stage | \`../01-facts/output/facts.md\` | Full file | The approved facts |
+| Config | \`../../_config/style.md\` | Full file | How reports should read |
+
+## Process
+
+1. Read the facts and the style rules
+2. Write the report
+3. Run the audit, then save
+
+## Audit
+
+| Check | Pass Condition |
+|-------|---------------|
+| Length | 120 words or fewer |
+
+## Outputs
+
+| Artifact | Location | Format |
+|----------|----------|--------|
+| Report | \`output/report.md\` | Markdown |
+`;
+const BAD=`# Stage 02: Report
+
+Turn the facts into a report for {{TEAM_NAME}}.
+
+## Inputs
+
+| Source | File/Location |
+|--------|--------------|
+| Previous stage | \`../01-facts/output/facts.md\` |
+
+## Process
+
+Read everything and write something good.
+
+## Outputs
+
+| Artifact | Location | Format |
+|----------|----------|--------|
+| Report | \`report.md\` | Markdown |
+`;
+const sec=(t,h)=>{const m=t.split(/^## +/m).slice(1).find(s=>s.toLowerCase().startsWith(h));return m===undefined?null:m.split('\n').slice(1).join('\n')};
+const rows=s=>(s||'').split('\n').filter(l=>/^\s*\|/.test(l)).map(l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));
+const RULES=[
+['Has Inputs, Process and Outputs',t=>['inputs','process','outputs'].every(h=>sec(t,h)!==null),'Add the missing "## " heading.'],
+['Inputs table has four columns, all filled in',t=>{const r=rows(sec(t,'inputs'));return r.length>2&&r.every(c=>c.length===4&&c.every(Boolean))},'Use Source, File/Location, Section/Scope and Why.'],
+['Process is a numbered list',t=>/^\s*1\.\s+\S/m.test(sec(t,'process')||''),'Write steps as 1. 2. 3. with one action each.'],
+['Saves into output/',t=>{const r=rows(sec(t,'outputs')).slice(2);return r.length>0&&r.every(c=>/(^|`)output\//.test(c[1]||''))},'The next stage looks in output/, so the path must start there.'],
+['No blanks left over',t=>t.trim()!==''&&!/\{\{.+?\}\}/.test(t),'Setup should have replaced every {{BLANK}}.'],
+['Has an Audit section',t=>sec(t,'audit')!==null,'ICM asks for one on creative and build stages. Data stages can skip it.'],
+['80 lines or fewer',t=>t.trim()!==''&&t.trimEnd().split('\n').length<=80,'Move reference content to its own file.']];
+const check=()=>{const t=$('con').value;let n=0;$('checks').innerHTML=RULES.map(([a,f,h])=>{const k=f(t);n+=k;return`<li class="${k?'':'no'}"><b>${k?'Pass':'Fix'}</b><span>${a}${k?'':`<br><small>${esc(h)}</small>`}</span></li>`}).join('');
+$('score').textContent=n===RULES.length?'All 7 checks pass':`${n} of ${RULES.length} checks pass`};
+$('con').oninput=check;const put=v=>{$('con').value=v;check()};
+$('broken').onclick=()=>put(BAD);$('fixed').onclick=()=>put(GOOD);$('clear').onclick=()=>{put('');$('con').focus()};put(BAD);
+
+/* Quiz: [question, options, right option, reason] */
+const Q=[
+['Every report comes out too long. What do you edit?',['The report in output/','The style rules file','CLAUDE.md'],1,'It happens every run, so change Layer 3. Editing the output fixes one report.'],
+['Stage 01 got one number wrong this week. What is the quickest good fix?',['Edit the file in 01\'s output/ and run stage 02','Rewrite stage 01\'s contract','Start again from the first prompt'],0,'It is wrong this time only, so fix the tray. If it keeps happening, then fix the contract.'],
+['How does stage 02 find out that you changed the facts?',['You tell it in the chat','A script sends it an alert','It reads the file, and the file is different'],2,'The file is the handoff. No other message is needed.'],
+['A stage ignores your color rules. Where do you look first?',['That stage\'s Inputs table','The model settings','The final output'],0,'If the color file is not on the loading list, the AI was never asked to read it.'],
+['Which job suits ICM least?',['A monthly report you review before sending','Turning lecture notes into slides','A chat service with hundreds of users at once'],2,'The README names high concurrency as a bad fit. The other two run in order and get reviewed.'],
+['What makes the AI follow the stage order?',['Written instructions and numbered folders','A lock on each folder','A scheduler program'],0,'They are instructions, not locks. That is one more reason to check between stages.']];
+$('qs').innerHTML=Q.map((q,i)=>`<fieldset><legend>${q[0]}</legend>${q[1].map((o,j)=>`<label><input type="radio" id="q${i}o${j}" name="q${i}" value="${j}"><span>${o}</span></label>`).join('')}<p class="why" id="w${i}"></p></fieldset>`).join('');
+$('quiz').onsubmit=e=>{e.preventDefault();let n=0,left=0;Q.forEach((q,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`),w=$('w'+i);if(!c){left++;w.className='why';w.textContent='Pick an answer.';return}const k=+c.value===q[2];n+=k;w.className='why '+(k?'good':'bad');w.textContent=(k?'Right. ':'Not quite. ')+q[3]});
+$('res').textContent=left?`${left} left to answer`:n>=5?`${n} of 6. You pass.`:`${n} of 6. Read the notes above and try again.`};
+$('again').onclick=()=>{$('quiz').reset();Q.forEach((q,i)=>$('w'+i).textContent='');$('res').textContent=''};
+
+/* Cheat sheet */
+$('blank').textContent=`# Stage 01: Name
+
+One sentence: what this stage does.
+
+## Inputs
+
+| Source | File/Location | Section/Scope | Why |
+|--------|--------------|---------------|-----|
+|  |  |  |  |
+
+## Process
+
+1. 
+
+## Outputs
+
+| Artifact | Location | Format |
+|----------|----------|--------|
+|  | \`output/\` |  |`;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('blank').textContent);$('copied').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('blank'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copied').textContent='Selected. Copy it from the menu.'}};
+
+/* Fit check */
+const F=[['The steps run in the same order each time',1],['A person should check the work partway',1],['You repeat it with new input',1],['Many people need it at the same moment',0],['Several AIs must talk back and forth live',0],['Software must pick the next step by itself',0]];
+$('fit').innerHTML=F.map((f,i)=>`<label><input type="checkbox" id="f${i}" ${i<3?'checked':''}><span>${f[0]}</span></label>`).join('');
+const fit=()=>{const g=F.filter((f,i)=>f[1]&&$('f'+i).checked).length,b=F.filter((f,i)=>!f[1]&&$('f'+i).checked).length;
+const v=b?['Look at another tool',`You ticked ${b===1?'a condition':b+' conditions'} that the README lists as a bad fit. An agent framework suits that better.`]:g===3?['Good fit','In order, reviewed and repeated is what ICM is for. Build a two-stage version first.']:g?['Maybe',`You ticked ${g} of the 3 signs of a good fit. A plain prompt may be enough.`]:['Probably not','Nothing here points to ICM. A plain prompt is simpler.'];
+$('verdict').textContent=v[0];$('vtext').textContent=v[1]};
+$('fit').onchange=fit;fit();
+}
+</script>
+</body>
+</html>
